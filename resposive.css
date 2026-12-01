@@ -1,0 +1,155 @@
+/* ==========================================================================
+   AVTOELON — Responsiv dizayn qoidalari (responsive.css)
+   Telefon, Planshet, Noutbuk va Kompyuter ekranlari uchun moslashuv
+   ========================================================================== */
+
+/* Katta kompyuter va noutbuk ekranlari (1200px+) */
+@media (min-width: 1200px) {
+    .avto-navbar .navbar-collapse {
+      display: flex !important;
+      align-items: center;
+    }
+  
+    .nav-right-controls {
+      flex-wrap: nowrap !important;
+    }
+  }
+  
+  /* Noutbuk va kichik desktop ekranlar (992px - 1199.98px) */
+  @media (max-width: 1199.98px) {
+    .avto-navbar .navbar-collapse {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-top: 0.75rem;
+      box-shadow: var(--shadow-card);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+  
+    .avto-nav-link {
+      padding: 0.6rem 0.9rem !important;
+    }
+  
+    .nav-right-controls {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+  }
+  
+  /* Planshet ekranlari (768px - 991.98px) */
+  @media (max-width: 991.98px) {
+    html {
+      scroll-padding-top: 76px;
+    }
+  
+    .section-block {
+      padding: 3.75rem 0;
+    }
+  
+    .hero-showcase-frame {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+  
+    .detail-hero-img {
+      height: 300px;
+    }
+  }
+  
+  /* Mobil telefon ekranlari (576px - 767.98px) */
+  @media (max-width: 767.98px) {
+    html {
+      scroll-padding-top: 72px;
+    }
+  
+    .section-block {
+      padding: 3rem 0;
+    }
+  
+    .avto-brand {
+      font-size: 1.05rem;
+    }
+  
+    .brand-logo-box {
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+    }
+  
+    .hero-title {
+      font-size: 2.05rem;
+    }
+  
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+  
+    .hero-section .btn-lg {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .filter-box,
+    .contact-card {
+      padding: 1.2rem !important;
+    }
+  
+    .car-gallery-head {
+      height: 185px;
+    }
+  
+    .detail-hero-img {
+      height: 230px;
+    }
+  
+    .detail-gallery-strip {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  /* Kichik mobil ekranlar (<= 575.98px) */
+  @media (max-width: 575.98px) {
+    .container,
+    .container-fluid {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  
+    .nav-right-controls {
+      width: 100%;
+    }
+  
+    .lang-box,
+    .avto-select {
+      flex: 1 1 auto;
+    }
+  
+    .nav-right-controls .btn {
+      flex: 1 1 calc(50% - 0.5rem);
+      text-align: center;
+    }
+  
+    .car-card-body,
+    .news-body {
+      padding: 1rem;
+    }
+  
+    .car-specs-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .modal-dialog {
+      margin: 0.6rem;
+    }
+  }
+  
+  /* Gorizontal overflowni oldini olish */
+  section,
+  header,
+  footer,
+  .row,
+  .modal-content {
+    max-width: 100%;
+  }

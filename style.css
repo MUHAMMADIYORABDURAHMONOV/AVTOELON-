@@ -1,0 +1,780 @@
+/* ==========================================================================
+   AVTOELON — Asosiy dizayn, ranglar va komponentlar (style.css)
+   Asosiy ranglar: Oq, Qora, Kulrang va Qizil
+   ========================================================================== */
+
+   :root {
+    --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  
+    /* Brend ranglari: Qizil va Kulrang aksentlar */
+    --accent-red: #dc2626;
+    --accent-red-bright: #ef4444;
+    --accent-red-dark: #991b1b;
+    --accent-red-glow: rgba(220, 38, 38, 0.28);
+  
+    --gradient-red: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    --gradient-red-hover: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+  
+    --ease-fast: 0.2s ease;
+    --ease-smooth: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  /* TUNGI REJIM (DARK MODE — Standart: Qora fon, Oq matn, Kulrang sirtlar) */
+  html[data-theme="dark"] {
+    --bg-main: #09090b;
+    --bg-alt: #111216;
+    --bg-card: #16181d;
+    --bg-surface: #1e2128;
+    --bg-nav: rgba(9, 9, 11, 0.88);
+    --bg-input: #111318;
+    --bg-chip: rgba(220, 38, 38, 0.14);
+  
+    --text-main: #ffffff;
+    --text-sub: #d4d4d8;
+    --text-muted: #9ca3af;
+  
+    --border-subtle: rgba(156, 163, 175, 0.18);
+    --border-red: rgba(239, 68, 68, 0.45);
+    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.48);
+    --shadow-hover: 0 20px 42px rgba(220, 38, 38, 0.22), 0 0 0 1px rgba(239, 68, 68, 0.4);
+    --ctrl-bg: #1e2128;
+    --ctrl-fg: #ffffff;
+  }
+  
+  /* KUNDUZGI REJIM (LIGHT MODE — Oq fon, Qora matn, Kulrang sirtlar) */
+  html[data-theme="light"] {
+    --bg-main: #ffffff;
+    --bg-alt: #f3f4f6;
+    --bg-card: #ffffff;
+    --bg-surface: #e5e7eb;
+    --bg-nav: rgba(255, 255, 255, 0.9);
+    --bg-input: #f9fafb;
+    --bg-chip: rgba(220, 38, 38, 0.08);
+  
+    --text-main: #09090b;
+    --text-sub: #27272a;
+    --text-muted: #52525b;
+  
+    --border-subtle: rgba(24, 24, 27, 0.14);
+    --border-red: rgba(220, 38, 38, 0.38);
+    --shadow-card: 0 10px 26px rgba(17, 24, 39, 0.07);
+    --shadow-hover: 0 18px 36px rgba(220, 38, 38, 0.14), 0 0 0 1px rgba(220, 38, 38, 0.35);
+    --ctrl-bg: #f3f4f6;
+    --ctrl-fg: #09090b;
+  }
+  
+  /* UMUMIY QOIDALAR */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color var(--ease-smooth), color var(--ease-smooth);
+  }
+  
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .navbar-brand {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+  }
+  
+  a {
+    color: inherit;
+    transition: color var(--ease-fast);
+  }
+  
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  
+  /* NAVBAR */
+  .site-header {
+    background-color: var(--bg-nav);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 1040;
+    transition: background-color var(--ease-smooth), border-color var(--ease-smooth);
+  }
+  
+  .avto-brand {
+    font-weight: 800;
+    font-size: 1.18rem;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+  }
+  
+  .brand-logo-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--gradient-red);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 18px var(--accent-red-glow);
+  }
+  
+  .brand-wordmark span {
+    color: var(--accent-red-bright);
+  }
+  
+  .avto-nav-link {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--text-sub) !important;
+    padding: 0.45rem 0.65rem !important;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    transition: color var(--ease-fast), background-color var(--ease-fast);
+  }
+  
+  .avto-nav-link:hover,
+  .avto-nav-link.active {
+    color: var(--text-main) !important;
+    background-color: var(--bg-chip);
+  }
+  
+  .avto-nav-link.active {
+    color: var(--accent-red-bright) !important;
+    font-weight: 600;
+  }
+  
+  .avto-toggler {
+    border-color: var(--border-subtle);
+    background-color: var(--bg-card);
+  }
+  
+  html[data-theme="dark"] .avto-toggler .navbar-toggler-icon {
+    filter: invert(1);
+  }
+  
+  .avto-select,
+  .avto-input {
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm);
+    transition: border-color var(--ease-fast), box-shadow var(--ease-fast), background-color var(--ease-smooth);
+  }
+  
+  .avto-select {
+    width: auto;
+    min-width: 104px;
+    font-weight: 500;
+  }
+  
+  .avto-select:focus,
+  .avto-input:focus {
+    border-color: var(--accent-red-bright) !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+    outline: none;
+  }
+  
+  .avto-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+  }
+  
+  .avto-icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background-color: var(--ctrl-bg);
+    color: var(--ctrl-fg);
+    border: 1px solid var(--border-subtle);
+    transition: transform var(--ease-fast), border-color var(--ease-fast);
+  }
+  
+  .avto-icon-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-red);
+  }
+  
+  /* TUGMALAR */
+  .btn-primary-avto {
+    background: var(--gradient-red);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    box-shadow: 0 8px 20px var(--accent-red-glow);
+    transition: transform var(--ease-fast), box-shadow var(--ease-fast), background var(--ease-fast);
+  }
+  
+  .btn-primary-avto:hover,
+  .btn-primary-avto:focus {
+    background: var(--gradient-red-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px var(--accent-red-glow);
+  }
+  
+  .btn-outline-avto {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: background-color var(--ease-fast), border-color var(--ease-fast), color var(--ease-fast);
+  }
+  
+  .btn-outline-avto:hover,
+  .btn-outline-avto:focus {
+    background-color: var(--bg-chip);
+    border-color: var(--accent-red-bright);
+    color: var(--text-main);
+  }
+  
+  /* HERO BANNER */
+  .hero-section {
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  
+  .hero-tag {
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    background-color: var(--bg-chip);
+    color: var(--accent-red-bright);
+    border: 1px solid var(--border-red);
+  }
+  
+  .hero-title {
+    font-size: clamp(2.15rem, 4.6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1.02rem, 1.7vw, 1.2rem);
+    color: var(--text-sub);
+    max-width: 590px;
+  }
+  
+  .hero-metric-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .hero-metric-num {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--accent-red-bright);
+    line-height: 1.2;
+  }
+  
+  .hero-metric-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  
+  .hero-showcase-frame {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 0.8rem;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .hero-showcase-frame img {
+    border-radius: calc(var(--radius-lg) - 6px);
+    aspect-ratio: 16 / 10;
+  }
+  
+  .hero-showcase-caption {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-top: 0.75rem;
+  }
+  
+  /* BO'LIMLAR */
+  .section-block {
+    padding: 4.75rem 0;
+  }
+  
+  .section-alt {
+    background-color: var(--bg-alt);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  
+  .section-head {
+    max-width: 720px;
+  }
+  
+  .section-kicker {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.82rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-chip);
+    border: 1px solid var(--border-red);
+    color: var(--accent-red-bright);
+    margin-bottom: 0.7rem;
+  }
+  
+  .section-title {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+  }
+  
+  .section-desc {
+    color: var(--text-sub);
+    font-size: 1rem;
+    margin-bottom: 0;
+  }
+  
+  /* AVTOMOBIL KATEGORIYALARI KARTOCHKASI */
+  .brand-cat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    color: var(--text-main);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--ease-fast), border-color var(--ease-fast), box-shadow var(--ease-fast);
+  }
+  
+  .brand-cat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-red);
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .brand-cat-card.active-brand {
+    border-color: var(--accent-red-bright);
+    background-color: var(--bg-chip);
+  }
+  
+  .brand-cat-name {
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+  
+  .brand-cat-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    color: var(--text-sub);
+  }
+  
+  /* FILTR PANELI */
+  .filter-box,
+  .empty-box,
+  .info-tile,
+  .about-visual-card,
+  .contact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .empty-box {
+    border-style: dashed;
+    color: var(--text-sub);
+  }
+  
+  /* AVTOMOBIL KARTOCHKASI */
+  .car-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--ease-smooth), box-shadow var(--ease-smooth), border-color var(--ease-smooth);
+  }
+  
+  .car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-red);
+  }
+  
+  .car-gallery-head {
+    position: relative;
+    height: 205px;
+    background-color: var(--bg-surface);
+    overflow: hidden;
+  }
+  
+  .car-gallery-head img.car-main-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--ease-smooth);
+  }
+  
+  .car-card:hover .car-gallery-head img.car-main-photo {
+    transform: scale(1.03);
+  }
+  
+  .car-price-pill {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: rgba(9, 9, 11, 0.85);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+  }
+  
+  .car-top-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 0.4rem;
+  }
+  
+  .car-mini-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(9, 9, 11, 0.78);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    transition: background-color var(--ease-fast), transform var(--ease-fast), color var(--ease-fast);
+  }
+  
+  .car-mini-btn:hover {
+    transform: scale(1.06);
+  }
+  
+  .car-mini-btn.is-active {
+    background: var(--accent-red);
+    border-color: var(--accent-red-bright);
+    color: #ffffff;
+  }
+  
+  .car-thumbs-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding: 6px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  
+  .car-thumb-btn {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 34px;
+    background: transparent;
+    cursor: pointer;
+  }
+  
+  .car-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .car-thumb-btn.active {
+    border-color: var(--accent-red-bright);
+  }
+  
+  .car-card-body {
+    padding: 1.15rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  
+  .car-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  
+  .car-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    margin-bottom: 0.85rem;
+  }
+  
+  .car-spec-line span.label {
+    color: var(--text-muted);
+  }
+  
+  .car-seller-box {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    margin-bottom: 0.85rem;
+  }
+  
+  /* TAQQOSLASH JADVALI */
+  .compare-table-wrap {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .compare-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--text-main);
+  }
+  
+  .compare-table th,
+  .compare-table td {
+    border-color: var(--border-subtle) !important;
+    vertical-align: middle;
+    padding: 0.85rem 1rem;
+  }
+  
+  /* YANGILIK KARTOCHKASI */
+  .news-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--ease-smooth), box-shadow var(--ease-smooth), border-color var(--ease-smooth);
+  }
+  
+  .news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-red);
+  }
+  
+  .news-thumb {
+    height: 185px;
+    overflow: hidden;
+    background-color: var(--bg-surface);
+  }
+  
+  .news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .news-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  
+  /* ALOQA VA FOOTER */
+  .contact-badge {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    background-color: var(--bg-chip);
+    border: 1px solid var(--border-red);
+    color: var(--accent-red-bright);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+  
+  .social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background var(--ease-fast), color var(--ease-fast), transform var(--ease-fast);
+  }
+  
+  .social-btn:hover {
+    background: var(--gradient-red);
+    color: #ffffff;
+    border-color: transparent;
+    transform: translateY(-2px);
+  }
+  
+  .site-footer {
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--border-subtle);
+  }
+  
+  .footer-muted {
+    color: var(--text-muted);
+  }
+  
+  .footer-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+  
+  .footer-list li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+  }
+  
+  .footer-list a {
+    text-decoration: none;
+    color: var(--text-sub);
+  }
+  
+  .footer-list a:hover {
+    color: var(--accent-red-bright);
+  }
+  
+  /* MODALLAR & RASM PREVIEW */
+  .avto-modal {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-red);
+    border-radius: var(--radius-lg);
+  }
+  
+  html[data-theme="dark"] .avto-close-btn {
+    filter: invert(1);
+  }
+  
+  .detail-hero-img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+  }
+  
+  .detail-gallery-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+  
+  .detail-gallery-thumb {
+    height: 62px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  
+  .detail-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .detail-gallery-thumb.active {
+    border-color: var(--accent-red-bright);
+  }
+  
+  .preview-thumb-card {
+    position: relative;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    height: 92px;
+    background-color: var(--bg-surface);
+  }
+  
+  .preview-thumb-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .preview-remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(9, 9, 11, 0.82);
+    color: #ffffff;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
